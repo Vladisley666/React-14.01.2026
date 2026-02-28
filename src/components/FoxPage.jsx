@@ -2,10 +2,14 @@ import { useFox } from '../hooks/useFox';
 import FoxCard from './FoxCard';
 
 const FoxPage = () => {
-    const { foxUrl, isLoading, error, refetch } = useFox();
+    const { foxUrl, isLoading, error, sortOrder, setSortOrder, refetch } = useFox();
 
     const handleNextFox = () => {
         refetch();
+    };
+
+    const toggleSortOrder = () => {
+        setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc');
     };
 
     if (isLoading) {
@@ -41,7 +45,26 @@ const FoxPage = () => {
 
     return (
         <div style={{ textAlign: 'center', padding: '20px' }}>
+            <div style={{ marginBottom: '20px' }}>
+                <button
+                    onClick={toggleSortOrder}
+                    style={{
+                        padding: '8px 16px',
+                        backgroundColor: '#4CAF50',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '4px',
+                        cursor: 'pointer',
+                        marginRight: '10px'
+                    }}
+                >
+                    Сортувати: {sortOrder === 'asc' ? '⬆️ за зростанням' : '⬇️ за спаданням'}
+                </button>
+                <p>Поточний порядок: {sortOrder}</p>
+            </div>
+
             <FoxCard image={foxUrl} />
+
             <button
                 onClick={handleNextFox}
                 style={{

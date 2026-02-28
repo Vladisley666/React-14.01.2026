@@ -5,6 +5,7 @@ export const useFox = () => {
     const [foxUrl, setFoxUrl] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [sortOrder, setSortOrder] = useState('asc');
 
     const loadFox = useCallback(async () => {
         setIsLoading(true);
@@ -27,6 +28,8 @@ export const useFox = () => {
         foxUrl,
         isLoading,
         error,
+        sortOrder,
+        setSortOrder,
         refetch: loadFox
     };
 };
